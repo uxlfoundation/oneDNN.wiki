@@ -3,8 +3,6 @@
 ### c6g
 :white_check_mark: unit tests passed
 
-
-
 ## Performance test results
 ### c7g
 | problem | base time(ms) | new time(ms) | speedup |
@@ -28,4 +26,5 @@
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=f32 --stag=axb --dtag=aBx8b 8x256x7x7|0.00317|0.00342|$${\color{red}0.929x}$$|
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=abx --dtag=axb 8x256x7x7|0.00439|0.00464|$${\color{red}0.947x}$$|
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx4b --dtag=axb 8x256x7x7|0.00439|0.00464|$${\color{red}0.947x}$$|
+
 
