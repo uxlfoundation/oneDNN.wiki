@@ -6,7 +6,6 @@
 | :x: | test_benchdnn_modeC_binary_all_cpu |
 | :x: | test_benchdnn_modeC_binary_float16_cpu |
 
-
 ## Performance test results
 ### c7g
 | problem | base time(ms) | new time(ms) | speedup |
@@ -26,4 +25,5 @@
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=abx --dtag=aBx8b 8x256x7x7|0.00464|0.00439|$${\color{green}1.06x}$$|
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx4b --dtag=aBx8b 8x256x7x7|0.00464|0.00439|$${\color{green}1.06x}$$|
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx8b --dtag=abx 8x256x7x7|0.00464|0.00439|$${\color{green}1.06x}$$|
+
 
