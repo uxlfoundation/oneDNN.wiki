@@ -3,9 +3,9 @@
 ### c7g
 :white_check_mark: unit tests passed
 
+
 ### c6g
 :white_check_mark: unit tests passed
-
 
 ## Performance test results
 ### c7g
@@ -23,6 +23,7 @@
 |--reorder --allow-enum-tags-only=false --sdt=f32 --ddt=f32 --stag=aBx8b --dtag=aBx4b 8x256x7x7|0.00439|0.00464|$${\color{red}0.947\times}$$|
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=abx --dtag=aBx4b 8x256x7x7|0.00464|0.00488|$${\color{red}0.95\times}$$|
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx4b --dtag=axb 8x256x7x7|0.00464|0.00488|$${\color{red}0.95\times}$$|
+
 
 
 
