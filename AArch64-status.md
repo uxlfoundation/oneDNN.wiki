@@ -4,8 +4,10 @@
 :white_check_mark: unit tests passed
 
 
+
 ### c6g
 :white_check_mark: unit tests passed
+
 
 
 
@@ -26,4 +28,10 @@
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=abx --dtag=aBx8b 8x256x7x7|0.00464|0.00439|$${\color{green}1.06\times}$$|
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx4b --dtag=aBx8b 8x256x7x7|0.00464|0.00439|$${\color{green}1.06\times}$$|
 |--reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx8b --dtag=abx 8x256x7x7|0.00464|0.00439|$${\color{green}1.06\times}$$|
+
+
+# AArch64 Testing Status
+## Unit test results
+### c6g
+:white_check_mark: unit tests passed
 
