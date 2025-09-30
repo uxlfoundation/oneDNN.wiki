@@ -1,12 +1,13 @@
 # AArch64 Testing Status
 ## Unit test results
 ### c6g
-:white_check_mark: unit tests passed
-
-
+| :x: | Failed Test |
+| :-----------: | :------: |
+| :x: | test_benchdnn_modeC_graph_f32_cpu |
 
 ### c7g
 :white_check_mark: unit tests passed
+
 
 
 ## Performance test results
@@ -23,4 +24,5 @@
 |<details><summary>reorder sdt=f32 ddt=f32 dtag=aBx4b</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=f32 --ddt=f32 --stag=aBx4b --dtag=aBx4b 8x256x7x7</details>|0.00391|0.00415|$${\color{red}0.941\times}$$|
 |<details><summary>reorder sdt=f32 ddt=f32 dtag=aBx8b</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=f32 --ddt=f32 --stag=aBx4b --dtag=aBx8b 8x256x7x7</details>|0.00439|0.00464|$${\color{red}0.947\times}$$|
 |<details><summary>reorder sdt=s8 ddt=s8 dtag=aBx8b</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=abx --dtag=aBx8b 8x256x7x7</details>|0.00464|0.00439|$${\color{green}1.06\times}$$|
+
 
