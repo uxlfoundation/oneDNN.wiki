@@ -5,12 +5,9 @@
 | :-----------: | :------: |
 | :x: | test_benchdnn_modeC_graph_f32_cpu |
 
-
-
-
-
 ### c7g
 :white_check_mark: unit tests passed
+
 
 
 
@@ -40,4 +37,5 @@
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx4b --dtag=axb 8x256x7x7</details>|0.00464|0.00293|$${\color{green}1.58\times}$$|
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx4b --dtag=aBx8b 8x256x7x7</details>|0.00464|0.00269|$${\color{green}1.73\times}$$|
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx8b --dtag=aBx4b 8x256x7x7</details>|0.00439|0.00269|$${\color{green}1.64\times}$$|
+
 
