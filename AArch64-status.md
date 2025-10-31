@@ -3,13 +3,12 @@
 ### c6g
 :white_check_mark: unit tests passed
 
+
 ### c7g
 :white_check_mark: unit tests passed
-
-
-
 ### c8g
 :white_check_mark: unit tests passed
+
 ## Performance test results
 ### c7g
 | problem | oneDNN (v3.9) time(ms) | oneDNN (d2ff66) time(ms) | speedup (>1 is faster) |
@@ -47,6 +46,7 @@
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx4b --dtag=aBx8b 8x256x7x7</details>|0.00439|0.00269|$${\color{green}1.64\times}$$|
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx8b --dtag=aBx4b 8x256x7x7</details>|0.00439|0.00269|$${\color{green}1.64\times}$$|
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx8b --dtag=aBx8b 8x256x7x7</details>|0.00391|0.0022|$${\color{green}1.78\times}$$|
+
 
 
 
@@ -125,6 +125,7 @@
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx4b --dtag=aBx8b 8x256x7x7</details>|0.00366|0.0022|$${\color{green}1.67\times}$$|
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx8b --dtag=aBx4b 8x256x7x7</details>|0.00366|0.0022|$${\color{green}1.67\times}$$|
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=aBx8b --dtag=aBx8b 8x256x7x7</details>|0.00317|0.00171|$${\color{green}1.86\times}$$|
+
 
 
 
