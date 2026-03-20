@@ -18,7 +18,7 @@
 
 ### c7g
 
-| problem | oneDNN (v3.11) time(ms) | oneDNN (978c22) time(ms) | speedup (>1 is faster) |
+| problem | oneDNN (v3.11) time(ms) | oneDNN (80cdf7) time(ms) | speedup (>1 is faster) |
 | :---: | :---: | :---: | :---:|
 |<details><summary>eltwise alg=exp</summary>--mode=P --max-ms-per-prb=300 --eltwise --alg=exp --alpha=0 --beta=0 384x384</details>|0.0103|0.00708|$${\color{green}1.45\times}$$|
 |<details><summary>eltwise alg=exp-dst</summary>--mode=P --max-ms-per-prb=300 --eltwise --alg=exp-dst --alpha=0 --beta=0 384x384</details>|0.0103|0.00708|$${\color{green}1.45\times}$$|
