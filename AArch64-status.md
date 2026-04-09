@@ -4,7 +4,9 @@
 
 ### c6g
 
-:white_check_mark: unit tests passed
+| :x: | Failed Test |
+| :-----------: | :------: |
+| :x: | _smoke_cpu |
 
 ### c7g
 
