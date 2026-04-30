@@ -12,7 +12,10 @@
 
 ### c8g
 
-:white_check_mark: unit tests passed
+| :x: | Failed Test |
+| :-----------: | :------: |
+| :x: | test_benchdnn_modeC_conv_depthwise_cpu |
+| :x: | test_benchdnn_modeC_conv_regression_cpu |
 
 ## Performance test results
 
