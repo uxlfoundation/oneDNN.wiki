@@ -16,6 +16,7 @@
 | :-----------: | :------: |
 | :x: | test_benchdnn_modeC_conv_depthwise_cpu |
 | :x: | test_benchdnn_modeC_conv_regression_cpu |
+| :x: | test_benchdnn_modeC_graph_f32_cpu |
 
 ## Performance test results
 
