@@ -4,9 +4,7 @@
 
 ### c6g
 
-| :x: | Failed Test |
-| :-----------: | :------: |
-| :x: | test_benchdnn_modeC_matmul_grouped_gpu_cpu |
+:white_check_mark: unit tests passed
 
 ### c7g
 
