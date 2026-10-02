@@ -18,32 +18,36 @@
 
 ### c7g
 
-| problem | oneDNN (v3.12) time(ms) | oneDNN (bfbd36) time(ms) | speedup (>1 is faster) |
+| problem | oneDNN (v3.12) time(ms) | oneDNN (7f4119) time(ms) | speedup (>1 is faster) |
 | :---: | :---: | :---: | :---:|
-|<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0383|0.0325|$${\color{green}1.18\times}$$|
-|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 --bia-mask=4 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0107|0.0166|$${\color{red}0.647\times}$$|
-|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0106|0.0166|$${\color{red}0.64\times}$$|
+|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 112x2048:2048x1000-n"resnet:ip1*1"</details>|0.239|0.212|$${\color{green}1.13\times}$$|
+|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 112x2048:2048x1000-n"resnet:ip1*1"</details>|0.237|0.211|$${\color{green}1.12\times}$$|
+|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 64x2048:2048x1000-n"resnet-sparse:ip1*1"</details>|0.202|0.178|$${\color{green}1.13\times}$$|
+|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 64x2048:2048x1000-n"resnet-sparse:ip1*1"</details>|0.202|0.178|$${\color{green}1.13\times}$$|
+|<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0381|0.0325|$${\color{green}1.17\times}$$|
+|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 --bia-mask=4 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0107|0.0172|$${\color{red}0.624\times}$$|
+|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0105|0.0171|$${\color{red}0.614\times}$$|
 |<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.0349|0.0298|$${\color{green}1.17\times}$$|
-|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 --bia-mask=4 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.01|0.0154|$${\color{red}0.651\times}$$|
-|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.00977|0.0151|$${\color{red}0.645\times}$$|
-|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 --bia-mask=4 1536x128x64:1536x64x128-n"encoder:QK-matmul:12"</details>|1.4|1.98|$${\color{red}0.708\times}$$|
-|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 1536x128x64:1536x64x128-n"encoder:QK-matmul:12"</details>|1.38|1.97|$${\color{red}0.702\times}$$|
-|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 --bia-mask=4 1536x128x128:1536x128x64-n"encoder:WV-matmul:12"</details>|0.867|1.61|$${\color{red}0.538\times}$$|
-|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 1536x128x128:1536x128x64-n"encoder:WV-matmul:12"</details>|0.842|1.59|$${\color{red}0.53\times}$$|
+|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 --bia-mask=4 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.01|0.0164|$${\color{red}0.612\times}$$|
+|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.00977|0.0161|$${\color{red}0.606\times}$$|
+|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 --bia-mask=4 1536x128x64:1536x64x128-n"encoder:QK-matmul:12"</details>|1.38|1.97|$${\color{red}0.703\times}$$|
+|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 1536x128x64:1536x64x128-n"encoder:QK-matmul:12"</details>|1.37|1.95|$${\color{red}0.699\times}$$|
+|<details><summary>matmul dt=s8:s8:f32 bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 --bia-dt=f32 --bia-mask=4 1536x128x128:1536x128x64-n"encoder:WV-matmul:12"</details>|0.857|1.69|$${\color{red}0.508\times}$$|
+|<details><summary>matmul dt=s8:s8:f32</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=s8:s8:f32 1536x128x128:1536x128x64-n"encoder:WV-matmul:12"</details>|0.833|1.67|$${\color{red}0.499\times}$$|
 |<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --attr-fpmath=bf16 112x2048:2048x1000-n"resnet:ip1*1"</details>|0.502|0.225|$${\color{green}2.23\times}$$|
 |<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --attr-fpmath=bf16 64x2048:2048x1000-n"resnet-sparse:ip1*1"</details>|0.29|0.129|$${\color{green}2.24\times}$$|
 |<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --bia-mask=4 --attr-fpmath=bf16 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.03|0.0139|$${\color{green}2.16\times}$$|
-|<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul --attr-fpmath=bf16 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0193|0.0134|$${\color{green}1.44\times}$$|
+|<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul --attr-fpmath=bf16 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0186|0.0134|$${\color{green}1.38\times}$$|
 |<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --bia-mask=4 --attr-fpmath=bf16 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.0298|0.0144|$${\color{green}2.07\times}$$|
 |<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul --attr-fpmath=bf16 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.0198|0.0142|$${\color{green}1.4\times}$$|
-|<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --bia-mask=4 --attr-fpmath=bf16 1536x128x64:1536x64x128-n"encoder:QK-matmul:12"</details>|3.63|1.56|$${\color{green}2.33\times}$$|
-|<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --bia-mask=4 --attr-fpmath=bf16 1536x128x128:1536x128x64-n"encoder:WV-matmul:12"</details>|3.81|1.84|$${\color{green}2.07\times}$$|
-|<details><summary>matmul dt=f16:f16:f16</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=f16:f16:f16 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0361|0.031|$${\color{green}1.17\times}$$|
-|<details><summary>matmul dt=f16:f16:f16</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=f16:f16:f16 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.0352|0.0303|$${\color{green}1.16\times}$$|
-|<details><summary>eltwise alg=gelu-erf</summary>--mode=P --max-ms-per-prb=300 --eltwise --alg=gelu-erf --alpha=0 --beta=0 1536x384</details>|0.0607|0.0334|$${\color{green}1.81\times}$$|
+|<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --bia-mask=4 --attr-fpmath=bf16 1536x128x64:1536x64x128-n"encoder:QK-matmul:12"</details>|3.62|1.55|$${\color{green}2.33\times}$$|
+|<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --bia-mask=4 --attr-fpmath=bf16 1536x128x128:1536x128x64-n"encoder:WV-matmul:12"</details>|3.8|1.84|$${\color{green}2.06\times}$$|
+|<details><summary>matmul dt=f16:f16:f16</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=f16:f16:f16 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0364|0.031|$${\color{green}1.17\times}$$|
+|<details><summary>matmul dt=f16:f16:f16</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=f16:f16:f16 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.0354|0.0303|$${\color{green}1.17\times}$$|
+|<details><summary>eltwise alg=gelu-erf</summary>--mode=P --max-ms-per-prb=300 --eltwise --alg=gelu-erf --alpha=0 --beta=0 1536x384</details>|0.0608|0.0337|$${\color{green}1.8\times}$$|
 |<details><summary>eltwise dt=bf16 alg=gelu-erf</summary>--mode=P --max-ms-per-prb=300 --eltwise --dt=bf16 --alg=gelu-erf --alpha=0 --beta=0 1536x384</details>|0.0645|0.0198|$${\color{green}3.26\times}$$|
-|<details><summary>eltwise alg=gelu-erf</summary>--mode=P --max-ms-per-prb=300 --eltwise --alg=gelu-erf --alpha=0 --beta=0 384x384</details>|0.0166|0.00977|$${\color{green}1.7\times}$$|
-|<details><summary>eltwise alg=gelu-erf</summary>--mode=P --max-ms-per-prb=300 --eltwise --tag=axb --alg=gelu-erf --alpha=0 --beta=0 384x384</details>|0.0166|0.00977|$${\color{green}1.7\times}$$|
+|<details><summary>eltwise alg=gelu-erf</summary>--mode=P --max-ms-per-prb=300 --eltwise --alg=gelu-erf --alpha=0 --beta=0 384x384</details>|0.0168|0.00977|$${\color{green}1.73\times}$$|
+|<details><summary>eltwise alg=gelu-erf</summary>--mode=P --max-ms-per-prb=300 --eltwise --tag=axb --alg=gelu-erf --alpha=0 --beta=0 384x384</details>|0.0168|0.00977|$${\color{green}1.73\times}$$|
 |<details><summary>reorder sdt=f32 ddt=f32</summary>--mode=P --max-ms-per-prb=300 --reorder --allow-enum-tags-only=false --sdt=f32 --ddt=f32 --stag=ab --dtag=Ab8a 384x384</details>|0.00415|0.00366|$${\color{green}1.13\times}$$|
 |<details><summary>reorder sdt=f32 ddt=f32</summary>--mode=P --max-ms-per-prb=300 --reorder --allow-enum-tags-only=false --sdt=f32 --ddt=f32 --stag=ba --dtag=Ab8a 384x384</details>|0.00488|0.00439|$${\color{green}1.11\times}$$|
 |<details><summary>reorder sdt=s8 ddt=s8</summary>--mode=P --max-ms-per-prb=300 --reorder --allow-enum-tags-only=false --sdt=s8 --ddt=s8 --stag=abx --dtag=abx 8x256x15x15</details>|0.00391|0.00269|$${\color{green}1.45\times}$$|
