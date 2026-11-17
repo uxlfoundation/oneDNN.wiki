@@ -8,7 +8,9 @@
 
 ### c7g
 
-:white_check_mark: unit tests passed
+| :x: | Failed Test |
+| :-----------: | :------: |
+| :x: | test_benchdnn_modeC_softmax_all_cpu |
 
 ### c8g
 
