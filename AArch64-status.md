@@ -50,12 +50,12 @@
 
 ### c8g
 
-| problem | oneDNN (v3.12) time(ms) | oneDNN (c45091) time(ms) | speedup (>1 is faster) |
+| problem | oneDNN (v3.12) time(ms) | oneDNN (b883d9) time(ms) | speedup (>1 is faster) |
 | :---: | :---: | :---: | :---:|
 |<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.031|0.0269|$${\color{green}1.15\times}$$|
-|<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.0298|0.0254|$${\color{green}1.17\times}$$|
-|<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --attr-fpmath=bf16 112x2048:2048x1000-n"resnet:ip1*1"</details>|0.46|0.21|$${\color{green}2.18\times}$$|
-|<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --attr-fpmath=bf16 64x2048:2048x1000-n"resnet-sparse:ip1*1"</details>|0.264|0.12|$${\color{green}2.2\times}$$|
+|<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.0298|0.0256|$${\color{green}1.16\times}$$|
+|<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --attr-fpmath=bf16 112x2048:2048x1000-n"resnet:ip1*1"</details>|0.46|0.21|$${\color{green}2.19\times}$$|
+|<details><summary>matmul bia-dt=f32</summary>--mode=P --max-ms-per-prb=300 --matmul --bia-dt=f32 --attr-fpmath=bf16 64x2048:2048x1000-n"resnet-sparse:ip1*1"</details>|0.264|0.119|$${\color{green}2.21\times}$$|
 |<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul --attr-fpmath=bf16 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0198|0.0151|$${\color{green}1.31\times}$$|
 |<details><summary>matmul</summary>--mode=P --max-ms-per-prb=300 --matmul --attr-fpmath=bf16 12x128x128:12x128x64-n"encoder:WV-matmul:12"</details>|0.019|0.0144|$${\color{green}1.32\times}$$|
 |<details><summary>matmul dt=f16:f16:f16</summary>--mode=P --max-ms-per-prb=300 --matmul --dt=f16:f16:f16 12x128x64:12x64x128-n"encoder:QK-matmul:12"</details>|0.0303|0.0254|$${\color{green}1.19\times}$$|
