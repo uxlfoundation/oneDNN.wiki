@@ -16,6 +16,7 @@
 
 | :x: | Failed Test |
 | :-----------: | :------: |
+| :x: | test_benchdnn_modeC_brgemm_regression_cpu |
 | :x: | test_benchdnn_modeC_matmul_nightly_cpu |
 
 ## Performance test results
